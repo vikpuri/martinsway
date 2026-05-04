@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streets — Martin's Way</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400&family=DM+Mono:wght@300;400&family=Cinzel+Decorative:wght@700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF8F3;
+  --cream-2: #F2EFE8;
+  --ink: #1A1812;
+  --gold: #C9A84C;
+  --orange: #E65100;
+  --orange-light: #FFF7ED;
+  --rule: rgba(0,0,0,0.07);
+  --rule-heavy: rgba(0,0,0,0.15);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--cream); color: var(--ink); font-family: 'Source Serif 4', serif; }
+
+/* ── Header ── */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px; border-bottom: 1px solid var(--rule-heavy);
+  background: var(--cream); position: sticky; top: 0; z-index: 20;
+}
+.logo { text-decoration: none; color: var(--ink); }
+.logo-name {
+  font-family: 'Cinzel Decorative', serif; font-size: 1.45rem; font-weight: 700;
+  letter-spacing: .06em; color: var(--ink); line-height: 1;
+}
+.logo-a-star {
+  display: inline-block; width: .85em; height: .85em;
+  vertical-align: -.12em; margin: 0 .04em;
+}
+.site-nav { display: flex; align-items: center; gap: 28px; }
+.site-nav a {
+  font-family: 'DM Mono', monospace; font-size: .46rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: #888; text-decoration: none; transition: color .15s;
+}
+.site-nav a:hover { color: var(--gold); }
+.site-nav a.active { color: var(--gold); }
+
+/* ── Hero ── */
+.page-hero {
+  background: var(--orange); color: #fff;
+  padding: 56px 56px 48px;
+  border-bottom: 3px solid var(--gold);
+}
+.page-hero h1 {
+  font-family: 'Caveat', cursive; font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700; line-height: 1; letter-spacing: .02em;
+}
+.page-hero p {
+  font-family: 'DM Mono', monospace; font-size: .5rem;
+  letter-spacing: .26em; text-transform: uppercase;
+  margin-top: 14px; color: rgba(255,255,255,.7);
+}
+
+/* ── Content ── */
+.page-content {
+  max-width: 820px; margin: 0 auto;
+  padding: 56px 40px 80px;
+}
+
+.pull-quote {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem); font-style: italic;
+  line-height: 1.75; color: var(--ink);
+  border-left: 4px solid var(--gold); padding-left: 24px; margin: 0;
+}
+.quote-attr {
+  display: block; margin-top: 16px;
+  font-family: 'DM Mono', monospace; font-size: .46rem;
+  letter-spacing: .2em; text-transform: uppercase; color: #888;
+  font-style: normal; padding-left: 28px;
+}
+.quote-attr a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,.3); }
+.quote-attr a:hover { color: var(--ink); }
+
+.divider {
+  border: none; border-top: 1px solid var(--rule-heavy);
+  margin: 48px 0;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace; font-size: .46rem;
+  letter-spacing: .28em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.body-text {
+  font-size: 1rem; line-height: 1.85; color: #3a3530;
+  margin-top: 1.5rem;
+}
+
+.press-feature {
+  display: block; position: relative; width: 100%;
+  height: 340px; overflow: hidden; text-decoration: none;
+  color: #fff; margin: 2rem 0; border-radius: 2px;
+}
+.press-feature img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s;
+}
+.press-feature:hover img { transform: scale(1.04); }
+.press-feature::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.3) 55%, transparent 100%);
+}
+.press-text {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 28px 32px; z-index: 1;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.press-label {
+  font-family: 'DM Mono', monospace; font-size: .44rem;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+}
+.press-headline {
+  font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600;
+  line-height: 1.3; color: #fff;
+}
+.press-arrow {
+  font-family: 'DM Mono', monospace; font-size: .42rem;
+  letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6);
+}
+
+.body-stat {
+  font-family: 'DM Mono', monospace; font-size: .84rem;
+  color: var(--ink); line-height: 1.75;
+  border-left: 4px solid var(--gold); padding: 16px 20px;
+  background: var(--orange-light);
+  margin: 2rem 0;
+}
+.body-stat strong { font-size: 1.1rem; color: var(--orange); }
+
+.program-list {
+  list-style: none; padding: 0; margin: 1.5rem 0 2.5rem;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.program-list li {
+  font-size: .92rem; line-height: 1.6;
+  padding: 12px 16px;
+  border-left: 3px solid var(--orange);
+  background: var(--orange-light);
+}
+.program-list li strong { color: var(--orange); display: block; margin-bottom: 2px; }
+
+.closing-note {
+  font-size: 1rem; font-style: italic; line-height: 1.8;
+  color: #666; margin-top: 2rem;
+  border-top: 1px solid var(--rule); padding-top: 1.5rem;
+}
+
+/* ── Footer ── */
+footer {
+  padding: 40px 56px; border-top: 2px solid var(--rule-heavy);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end;
+  background: var(--cream-2);
+}
+.footer-left {
+  font-family: 'DM Mono', monospace; font-size: .46rem;
+  letter-spacing: .16em; text-transform: uppercase; color: #999; line-height: 2;
+}
+.footer-left a { color: var(--gold); text-decoration: none; }
+.footer-left a:hover { color: var(--ink); }
+.footer-quote {
+  font-style: italic; font-size: .88rem; line-height: 1.75;
+  color: #4a4540; text-align: right;
+}
+.footer-quote a {
+  display: block; margin-top: 10px; font-family: 'DM Mono', monospace;
+  font-size: .46rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold); text-decoration: none;
+}
+.footer-quote a:hover { color: var(--ink); }
+
+@media (max-width: 680px) {
+  .page-hero, .page-content { padding-left: 24px; padding-right: 24px; }
+  header { padding: 14px 24px; }
+  footer { grid-template-columns: 1fr; padding: 32px 24px; }
+  .footer-quote { text-align: left; }
+  .press-feature { height: 240px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <span class="logo-name">Martin's W<svg class="logo-a-star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38">
+      <circle cx="19" cy="19" r="17.5" fill="none" stroke="#C9A84C" stroke-width="1.4"/>
+      <polygon points="19,3 21.8,16.2 19,19 16.2,16.2" fill="#C9A84C"/>
+      <polygon points="19,35 16.2,21.8 19,19 21.8,21.8" fill="#C9A84C"/>
+      <polygon points="3,19 16.2,16.2 19,19 16.2,21.8" fill="#C9A84C"/>
+      <polygon points="35,19 21.8,21.8 19,19 21.8,16.2" fill="#C9A84C"/>
+      <circle cx="19" cy="19" r="2.2" fill="#C9A84C"/>
+    </svg>y</span>
+  </a>
+  <nav class="site-nav">
+    <a href="about.html">About</a>
+    <a href="teaching.html">Teaching</a>
+    <a href="eating.html">Eating</a>
+    <a href="streets.html" class="active">Streets</a>
+    <a href="kids.html">Kids</a>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <h1>Streets</h1>
+  <p>Neighborhood Rehabilitation &middot; Martin's Way</p>
+</div>
+
+<div class="page-content">
+
+  <blockquote class="pull-quote">"The home is the center of life. It is a refuge from the grind of work, the pressure of school, and the menace of the streets. We say that at home, we can &ldquo;be ourselves.&rdquo; Everywhere else, we are someone else. At home, we remove our masks.<br><br>The home is the wellspring of personhood. It is where our identity takes root and blossoms, where as children, we imagine, play, and question, and as adolescents, we retreat and try. As we grow older, we hope to settle into a place to raise a family or pursue work. When we try to understand ourselves, we often begin by considering the kind of home in which we were raised."</blockquote>
+  <cite class="quote-attr">&mdash; Matthew Desmond · <a href="https://matthewdesmondbooks.com/#evicted" target="_blank">Evicted: Poverty and Profit in the American City ↗</a></cite>
+
+  <p class="section-label">Now &middot; Requation</p>
+
+  <ul class="program-list">
+    <li>
+      <strong>Condos as the Third Option</strong>
+      America defaults to two housing choices: buy a single-family home or rent forever. Neither works for the families being priced out of both. Requation is building a platform that puts condominiums on the map as a real, visible, searchable alternative &mdash; ownership without the land cost, community without the landlord.
+    </li>
+    <li>
+      <strong>Every Mom-and-Pop on the Map</strong>
+      The dry cleaner that's been on the corner for 30 years. The alterations shop. The family-run hardware store. These businesses are the connective tissue of a neighborhood &mdash; and most of them are invisible online. Requation gives every one of them a map pin, a URL, and a digital address that makes them findable. Visibility is infrastructure. Without it, the chains win by default.
+    </li>
+    <li>
+      <strong>Neighborhood Identity, Not Just Listings</strong>
+      A street is more than its real estate. Requation maps the businesses, the history, and the character of a neighborhood &mdash; so that when someone is deciding where to live, they're choosing a community, not just a square footage.
+    </li>
+  </ul>
+
+  <hr class="divider">
+
+  <p class="section-label">The Work &middot; 2008&ndash;2017</p>
+
+  <p class="body-text">As a first-time immigrant, I know the terror of homelessness &mdash; not as a statistic, but as a feeling you carry. That is why, since 2008, Martin's Way has taken on the properties nobody else would touch: buildings gutted by methamphetamine operations, stripped of copper wire by thieves, abandoned to crime and decay until the neighborhood absorbed the message that nobody cared. We disagreed.</p>
+
+  <p class="body-text">The method was <strong>Adaptive Reuse</strong> &mdash; the discipline of working with what a building still has rather than erasing what it lost. In a gutted building, most developers see a teardown. We saw a skeleton worth saving. Every door, window, light fixture, and structural element that could legally be reused was reused. No demolition waste. No construction noise for six months. No pollution from materials that should never have been discarded. Faster, cheaper, and better for the street that had to live with it.</p>
+
+  <ul class="program-list">
+    <li>
+      <strong>West Seattle &middot; 2008&ndash;2015</strong>
+      Delridge Way SW &mdash; meth-damaged and copper-stripped properties rehabilitated and returned to productive use. Seven years of sustained investment in one of West Seattle's most overlooked corridors.
+    </li>
+    <li>
+      <strong>White Center &middot; 2015</strong>
+      Just outside the Seattle city limits &mdash; which put it outside most people's attention. Adaptive Reuse of blighted property in a neighborhood that had been written off. The Cocoon mural by Jeff Jacobson followed.
+    </li>
+    <li>
+      <strong>East Cleveland &middot; 2015&ndash;2017</strong>
+      One of the most disinvested urban corridors in America. Same model: find what the building still has, build from there, leave the block better than you found it.
+    </li>
+  </ul>
+
+  <hr class="divider">
+
+  <p class="section-label">Delridge Way SW &middot; West Seattle &middot; 2008&ndash;2015</p>
+
+  <p class="body-text">Delridge Way SW was Martin's Way's first street. One of West Seattle's toughest corridors &mdash; we invested in building rehabilitation, worked with SDOT on streetscape improvements, and helped anchor the kind of long-term community presence that makes a block worth fighting for.</p>
+
+  <p class="body-text">The murals matter. Art on a wall is a declaration: this place has value. The Marcus Joe mural on Delridge Way SW and the Cocoon mural by Jeff Jacobson in White Center are not decoration &mdash; they are arguments.</p>
+
+  <hr class="divider">
+
+  <p class="section-label">People's Republic of Music &middot; White Center &middot; 2015</p>
+
+  <a href="https://www.westsideseattle.com/west-seattle-herald/2015/05/15/idealism-drives-peoples-republic-music-white-center" target="_blank" class="press-feature">
+    <img src="images/wsh-2015-prom.jpg" alt="People's Republic of Music — White Center, with Cocoon mural">
+    <div class="press-text">
+      <span class="press-label">West Seattle Herald &middot; May 2015</span>
+      <span class="press-headline">Idealism Drives the People's Republic of Music, White Center</span>
+      <span class="press-arrow">Read the story &nearr;</span>
+    </div>
+  </a>
+
+  <p class="body-text">White Center sits just outside the Seattle city limits &mdash; which means it sits just outside most people's attention. PROM (People's Republic of Music) was a bet on that neighborhood: that idealism, properly organized, is a legitimate community development strategy. The West Seattle Herald covered it in 2015. The Cocoon mural is still there.</p>
+
+  <p class="closing-note">Streets change when people decide they should. Not before. The decision is the hard part.</p>
+
+</div>
+
+<footer>
+  <div class="footer-left">
+    <a href="about.html">Martin's Way</a><br>
+    501(c)(3) Nonprofit<br>
+    Not a recipient of government funds<br>
+    West Seattle, WA &middot; Est. 2008
+  </div>
+  <div class="footer-quote">
+    "Every condition exists," Martin Luther King Jr. once wrote, "simply because someone profits by its existence. This economic exploitation is crystallized in the slum." Exploitation. Now, there's a word that has been scrubbed out of the poverty debate.
+    <a href="https://matthewdesmondbooks.com/#evicted" target="_blank">― Matthew Desmond · Evicted: Poverty and Profit in the American City ↗</a>
+  </div>
+</footer>
+
+</body>
+</html>

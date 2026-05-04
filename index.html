@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Martin's Way — A Good Life for All</title>
+<meta name="description" content="Martin's Way is a 501(c)(3) nonprofit working at the intersection of technology access, neighborhood rehabilitation, and children's health.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400&family=DM+Mono:wght@300;400&family=Cinzel+Decorative:wght@700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF8F3;
+  --cream-2: #F2EFE8;
+  --ink: #1A1812;
+  --gold: #C9A84C;
+  --rule: rgba(0,0,0,0.07);
+  --rule-heavy: rgba(0,0,0,0.15);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--cream); color: var(--ink); font-family: 'Source Serif 4', serif; }
+
+/* ── Header ── */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px; border-bottom: 1px solid var(--rule-heavy);
+  background: var(--cream); position: sticky; top: 0; z-index: 20;
+}
+.site-nav { display: flex; align-items: center; gap: 28px; }
+.site-nav a {
+  font-family: 'DM Mono', monospace; font-size: .46rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: #888; text-decoration: none; transition: color .15s;
+}
+.site-nav a:hover { color: var(--gold); }
+.logo {
+  text-decoration: none; color: var(--ink);
+}
+.logo-name {
+  font-family: 'Cinzel Decorative', serif; font-size: 1.45rem; font-weight: 700;
+  letter-spacing: .06em; color: var(--ink); line-height: 1;
+}
+.logo-a-star {
+  display: inline-block; width: .85em; height: .85em;
+  vertical-align: -.12em; margin: 0 .04em;
+}
+
+/* ── Carousel ── */
+.carousel { position: relative; width: 100%; height: 58vh; overflow: hidden; background: #111; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+.slide.active { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.58); }
+
+/* ── Grove quote strip ── */
+.quote-strip {
+  background: var(--ink); color: rgba(255,255,255,.9);
+  padding: 30px 56px; font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.7;
+  border-bottom: 3px solid var(--gold);
+}
+.quote-strip cite {
+  display: block; margin-top: 12px; font-family: 'DM Mono', monospace;
+  font-size: .5rem; letter-spacing: .22em; text-transform: uppercase;
+  font-style: normal; color: var(--gold);
+}
+
+/* ── Section label ── */
+.section-label {
+  padding: 36px 56px 16px;
+  font-family: 'DM Mono', monospace; font-size: .5rem;
+  letter-spacing: .26em; text-transform: uppercase; color: var(--gold);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── 4 inline columns — LIFE magazine editorial ── */
+.four-col {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--rule-heavy);
+}
+.col-box {
+  display: flex; flex-direction: column;
+  border-right: 1px solid var(--rule-heavy);
+}
+.col-box:last-child { border-right: none; }
+
+.col-header {
+  display: block; padding: 28px 28px 24px;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2rem, 2.8vw, 2.6rem);
+  font-weight: 700; letter-spacing: .01em;
+  text-decoration: none; line-height: 1.05;
+  border-bottom: none;
+  transition: filter .15s;
+}
+.col-header:hover { filter: brightness(1.1); }
+.col-header small {
+  display: block; margin-top: 6px;
+  font-family: 'DM Mono', monospace; font-size: .42rem;
+  letter-spacing: .18em; text-transform: uppercase; font-weight: 400;
+  color: rgba(255,255,255,.72);
+}
+
+.col-body {
+  flex: 1; padding: 28px 28px 36px;
+  font-size: .9rem; line-height: 1.8; color: #4a4540;
+  min-height: 260px;
+}
+.col-body:has(.press-card) { padding: 0; }
+.body-stat {
+  font-family: 'DM Mono', monospace; font-size: .82rem;
+  color: var(--ink); font-weight: 400; line-height: 1.7;
+  border-left: 3px solid var(--gold); padding-left: 14px;
+  margin: 18px 0;
+}
+.body-stat strong { font-size: 1.1rem; }
+.program-list {
+  list-style: none; padding: 0; margin-top: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.program-list li {
+  font-size: .82rem; line-height: 1.5; padding-left: 14px;
+  border-left: 2px solid rgba(25,118,210,.25);
+}
+.program-list li strong { color: #1976D2; }
+
+/* Sunny vivid headers */
+.col-teaching .col-header { background: #1976D2; color: #fff; }
+.col-teaching .col-body   { background: #EFF6FF; }
+.col-eating   .col-header { background: #2E7D32; color: #fff; }
+.col-eating   .col-body   { background: #F0FDF4; }
+.col-streets  .col-header { background: #E65100; color: #fff; }
+.col-streets  .col-body   { background: #FFF7ED; }
+.col-kids     .col-header { background: #6A1B9A; color: #fff; }
+.col-kids     .col-body   { background: #FAF5FF; }
+
+/* ── Pull quote ── */
+.pull-quote {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-style: italic;
+  line-height: 1.75; color: var(--ink); quotes: "\201C" "\201D";
+  border-left: 3px solid var(--gold); padding-left: 20px; margin: 0;
+}
+.pull-quote::before { content: open-quote; }
+.pull-quote::after  { content: close-quote; }
+.quote-attr {
+  display: block; margin-top: 18px;
+  font-family: 'DM Mono', monospace; font-size: .46rem;
+  letter-spacing: .2em; text-transform: uppercase; color: #888;
+  font-style: normal;
+}
+
+/* ── Press card ── */
+.press-card {
+  position: relative; display: block;
+  width: 100%; height: 100%; min-height: 260px;
+  text-decoration: none; color: #fff; overflow: hidden;
+  transition: none;
+}
+.press-img {
+  position: absolute; inset: 0;
+}
+.press-img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s;
+}
+.press-card:hover .press-img img { transform: scale(1.05); }
+.press-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+  pointer-events: none;
+}
+.press-text {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 22px 24px; z-index: 1;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.press-label {
+  font-family: 'DM Mono', monospace; font-size: .44rem;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+}
+.press-headline {
+  font-size: clamp(.95rem, 1.4vw, 1.1rem); font-weight: 600;
+  line-height: 1.35; letter-spacing: .01em; color: #fff;
+}
+.press-arrow {
+  font-family: 'DM Mono', monospace; font-size: .42rem;
+  letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6);
+}
+
+/* ── Footer ── */
+footer {
+  padding: 40px 56px; border-top: 2px solid var(--rule-heavy);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end;
+  background: var(--cream-2);
+}
+.footer-left {
+  font-family: 'DM Mono', monospace; font-size: .46rem;
+  letter-spacing: .16em; text-transform: uppercase; color: #999;
+  line-height: 2;
+}
+.footer-quote {
+  font-style: italic; font-size: .88rem; line-height: 1.75;
+  color: #4a4540; text-align: right;
+}
+.footer-quote a {
+  display: block; margin-top: 10px; font-family: 'DM Mono', monospace;
+  font-size: .46rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold); text-decoration: none;
+}
+.footer-quote a:hover { color: var(--ink); }
+
+/* ── Mobile ── */
+@media (max-width: 860px) {
+  .four-col { grid-template-columns: 1fr 1fr; }
+  .col-box { border-bottom: 1px solid var(--rule-heavy); }
+  .slide-caption { left: 28px; right: 28px; bottom: 28px; }
+  .quote-strip, .section-label, footer { padding-left: 28px; padding-right: 28px; }
+  footer { grid-template-columns: 1fr; }
+  .footer-quote { text-align: left; }
+}
+@media (max-width: 480px) {
+  .four-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <span class="logo-name">Martin's W<svg class="logo-a-star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38">
+      <circle cx="19" cy="19" r="17.5" fill="none" stroke="#C9A84C" stroke-width="1.4"/>
+      <polygon points="19,3 21.8,16.2 19,19 16.2,16.2" fill="#C9A84C"/>
+      <polygon points="19,35 16.2,21.8 19,19 21.8,21.8" fill="#C9A84C"/>
+      <polygon points="3,19 16.2,16.2 19,19 16.2,21.8" fill="#C9A84C"/>
+      <polygon points="35,19 21.8,21.8 19,19 21.8,16.2" fill="#C9A84C"/>
+      <circle cx="19" cy="19" r="2.2" fill="#C9A84C"/>
+    </svg>y</span>
+  </a>
+  <nav class="site-nav">
+    <a href="about.html">About</a>
+    <a href="teaching.html">Teaching</a>
+    <a href="eating.html">Eating</a>
+    <a href="streets.html">Streets</a>
+    <a href="kids.html">Kids</a>
+  </nav>
+</header>
+
+<!-- Carousel -->
+<div class="carousel">
+  <div class="slide active"><img src="images/mural-agoodlifeforall.jpg" alt="Martin's Way mural"></div>
+  <div class="slide"><img src="images/vik-01.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-02.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-03.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-04.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-05.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-06.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-07.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-08.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-09.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-10.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-11.jpeg" alt=""></div>
+  <div class="slide"><img src="images/vik-12.jpeg" alt=""></div>
+  <div class="slide"><img src="images/img-009.jpg" alt="Nalasopara"></div>
+  <div class="slide"><img src="images/img-013.jpg" alt="Children"></div>
+  <div class="slide"><img src="images/vik-13.jpeg" alt=""></div>
+  <div class="slide"><img src="images/img-009.jpg" alt="Nalasopara"></div>
+  <div class="slide"><img src="images/img-013.jpg" alt="Children"></div>
+  <div class="slide"><img src="images/img-011.jpg" alt="Delridge"></div>
+</div>
+
+<!-- Andy Grove quote -->
+<div class="quote-strip">
+  <a href="https://www.professionalsoldiers.com/forums/showthread.php?p=337756" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(201,168,76,.4);">"But what kind of a society are we going to have if it consists of highly paid people doing high-value-added work — and masses of unemployed?"</a>
+  <cite>Andy Grove, Intel CEO · July 2010</cite>
+</div>
+
+<!-- 4 columns -->
+<div class="four-col">
+
+  <div class="col-box col-teaching">
+    <a href="teaching.html" class="col-header">
+      Teaching
+      <small>Technology &amp; Certification</small>
+    </a>
+    <div class="col-body">
+      <blockquote class="pull-quote">As Bertrand Russell once noted, among the strongest advocates that the poor should work more are the idle rich, who have never done any.</blockquote>
+      <cite class="quote-attr">&mdash; Anne Case &middot; <a href="https://press.princeton.edu/books/hardcover/9780691190785/deaths-of-despair-and-the-future-of-capitalism" target="_blank" style="color:inherit;border-bottom:1px solid rgba(25,118,210,.35);text-decoration:none;">Deaths of Despair and the Future of Capitalism</a></cite>
+    </div>
+  </div>
+
+  <div class="col-box col-eating">
+    <a href="eating.html" class="col-header">
+      Eating
+      <small>Food Access &amp; Nutrition</small>
+    </a>
+    <div class="col-body">
+      <a href="https://www.westsideseattle.com/west-seattle-herald/2012/05/23/fruit-has-come-desert-martins-way-now-carries-fruit-and-veggies" target="_blank" class="press-card">
+        <div class="press-img"><img src="images/wsh-2012-fruit.jpg" alt="Martin's Way produce store on Delridge"></div>
+        <div class="press-text">
+          <span class="press-label">West Seattle Herald &middot; May 2012</span>
+          <span class="press-headline">Fruit Has Come to the Desert: Martin&rsquo;s Way Now Carries Fruit and Veggies</span>
+          <span class="press-arrow">Read the story &nearr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-box col-streets">
+    <a href="streets.html" class="col-header">
+      Streets
+      <small>Neighborhood Rehabilitation</small>
+    </a>
+    <div class="col-body">
+      <a href="https://www.westsideseattle.com/west-seattle-herald/2015/05/15/idealism-drives-peoples-republic-music-white-center" target="_blank" class="press-card">
+        <div class="press-img"><img src="images/wsh-2015-prom.jpg" alt="People's Republic of Music — White Center"></div>
+        <div class="press-text">
+          <span class="press-label">West Seattle Herald &middot; May 2015</span>
+          <span class="press-headline">Idealism Drives the People&rsquo;s Republic of Music, White Center</span>
+          <span class="press-arrow">Read the story &nearr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-box col-kids">
+    <a href="kids.html" class="col-header">
+      Kids
+      <small>Children's Health &amp; Knowledge</small>
+    </a>
+    <div class="col-body">
+      <blockquote class="pull-quote">Education is our tool of equality. It has not improved &mdash; it has fallen behind other countries in a very big way.</blockquote>
+      <cite class="quote-attr">&mdash; Bill Gates</cite>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-left">
+    Martin's Way<br>
+    501(c)(3) Nonprofit<br>
+    Not a recipient of government funds<br>
+    West Seattle, WA &middot; Est. 2008
+  </div>
+  <div class="footer-quote">
+    "Every condition exists," Martin Luther King Jr. once wrote, "simply because someone profits by its existence. This economic exploitation is crystallized in the slum." Exploitation. Now, there's a word that has been scrubbed out of the poverty debate.
+    <a href="https://matthewdesmondbooks.com/#evicted" target="_blank">― Matthew Desmond · Evicted: Poverty and Profit in the American City ↗</a>
+  </div>
+</footer>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let cur = 0;
+setInterval(() => {
+  slides[cur].classList.remove('active');
+  cur = (cur + 1) % slides.length;
+  slides[cur].classList.add('active');
+}, 5000);
+</script>
+</body>
+</html>
