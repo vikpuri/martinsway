@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://martinsway.org/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://martinsway.org/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://martinsway.org/teaching</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://martinsway.org/kids</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://martinsway.org/eating</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://martinsway.org/streets</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>
